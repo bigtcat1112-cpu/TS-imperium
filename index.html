@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telracs TS-Imperium</title>
+    <!-- Tailwind CSS for sleek futuristic styling -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body { background-color: #0b0f19; color: #f3f4f6; font-family: sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-6">
+
+    <!-- Top Navigation / Premium Bar -->
+    <header class="flex justify-between items-center bg-[#111827] p-4 rounded-xl border border-gray-800 shadow-2xl">
+        <h1 class="text-xl font-bold tracking-wider text-cyan-400">TELRACS TS-IMPERIUM</h1>
+        <div id="premium-status" class="bg-red-500/20 text-red-400 px-3 py-1 rounded-full text-xs font-semibold border border-red-500/30">
+            Free Mode (Ads Enabled)
+        </div>
+    </header>
+
+    <!-- Main Application Grid -->
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6 flex-grow">
+        
+        <!-- Viewfinder Panel -->
+        <section class="md:col-span-2 bg-[#111827] p-6 rounded-xl border border-gray-800 flex flex-col justify-between">
+            <h2 class="text-sm font-semibold tracking-widest text-gray-400 uppercase mb-4">Viewfinder</h2>
+            <div class="aspect-video bg-black rounded-lg border border-gray-800 flex items-center justify-center relative overflow-hidden">
+                <span class="text-gray-600 text-sm tracking-widest animate-pulse">[ FEED STANDBY ]</span>
+            </div>
+            <button class="mt-4 w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-lg transition shadow-lg shadow-cyan-600/20 cursor-pointer">
+                ANALYZE VIBE
+            </button>
+        </section>
+
+        <!-- System Settings & Ad-Free Activation -->
+        <section class="bg-[#111827] p-6 rounded-xl border border-gray-800 flex flex-col justify-between">
+            <div>
+                <h2 class="text-sm font-semibold tracking-widest text-gray-400 uppercase mb-4">System Settings</h2>
+                <label class="block text-xs text-gray-400 mb-2">INPUT DEVICE SELECTOR</label>
+                <select class="w-full bg-black border border-gray-800 rounded-lg p-2 text-sm text-gray-300 focus:outline-none focus:border-cyan-500">
+                    <option>Default Camera</option>
+                </select>
+            </div>
+
+            <!-- Lock Engine (Password System) -->
+            <div class="mt-6 border-t border-gray-800 pt-6">
+                <h3 class="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-2">Override Control</h3>
+                <input id="password-input" type="password" placeholder="Enter System Password" class="w-full bg-black border border-gray-800 rounded-lg p-2 text-sm text-gray-300 focus:outline-none focus:border-cyan-500 mb-2">
+                <button onclick="checkOverrideCode()" class="w-full bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-bold py-2 rounded-lg transition cursor-pointer">
+                    EXECUTE OVERRIDE
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Simulated Ad Banner Component (Disappears when premium) -->
+    <div id="ad-banner" class="w-full bg-gradient-to-r from-amber-600/20 to-orange-600/20 border border-amber-500/30 text-amber-400 text-center py-3 rounded-xl text-xs tracking-wider font-medium animate-pulse">
+        SPONSORED: Upgrade your system infrastructure today.
+    </div>
+
+    <!-- System Automation Logic -->
+    <script>
+        function checkOverrideCode() {
+            const code = document.getElementById('password-input').value;
+            const statusLabel = document.getElementById('premium-status');
+            const adBanner = document.getElementById('ad-banner');
+
+            // Hardcoded master key for multi-device ad-free access
+            if (code === "IMPERIUM70") {
+                statusLabel.innerText = "Premium Mode (Ad-Free Active)";
+                statusLabel.className = "bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-500/30";
+                adBanner.style.display = "none";
+                alert("Access Granted: Ad-free environment unlocked.");
+            } else {
+                alert("Access Denied: Invalid cryptographic key.");
+            }
+        }
+    </script>
+</body>
+</html>
